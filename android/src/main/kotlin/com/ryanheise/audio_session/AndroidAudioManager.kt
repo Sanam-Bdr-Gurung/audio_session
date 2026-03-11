@@ -344,10 +344,15 @@ private class AudioManagerSingleton(applicationContext: Context) {
         get() = instances.size == 0
 
     fun requestAudioFocus(args: List<*>): Boolean {
+        val request = args[0] as Map<*, *>
+        // If it's null, we treat it as 0 (our "None" mode)
+        val gainType = request["gainType"] as? Int ?: 1
+        if (gainType == 0) {
+            return true
+        }
         if (audioFocusRequest != null) {
             return true
         }
-        val request = args[0] as Map<*, *>
         val builder: AudioFocusRequestCompat.Builder =
             AudioFocusRequestCompat.Builder(request["gainType"] as Int)
         builder.setOnAudioFocusChangeListener { focusChange: Int ->
@@ -370,6 +375,7 @@ private class AudioManagerSingleton(applicationContext: Context) {
         }
         return success
     }
+
 
     fun abandonAudioFocus(): Boolean {
         if (applicationContext == null) return false
