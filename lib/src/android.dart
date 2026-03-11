@@ -565,6 +565,7 @@ class AndroidAudioUsage {
 }
 
 class AndroidAudioFocusGainType {
+  static const none = AndroidAudioFocusGainType._(0); // 0 maps to our "skip" logic in Kotlin
   static const gain = AndroidAudioFocusGainType._(1);
   static const gainTransient = AndroidAudioFocusGainType._(2);
   static const gainTransientMayDuck = AndroidAudioFocusGainType._(3);
@@ -572,6 +573,7 @@ class AndroidAudioFocusGainType {
   /// Requires API level 19
   static const gainTransientExclusive = AndroidAudioFocusGainType._(4);
   static const values = {
+    0: none,
     1: gain,
     2: gainTransient,
     3: gainTransientMayDuck,
@@ -584,7 +586,7 @@ class AndroidAudioFocusGainType {
 }
 
 class AndroidAudioFocusRequest {
-  final AndroidAudioFocusGainType gainType;
+  final AndroidAudioFocusGainType? gainType;
   final AndroidAudioAttributes? audioAttributes;
   final bool? willPauseWhenDucked;
   final AndroidOnAudioFocusChanged? onAudioFocusChanged;
@@ -597,7 +599,7 @@ class AndroidAudioFocusRequest {
   });
 
   Map<String, dynamic> toJson() => {
-        'gainType': gainType.index,
+        'gainType': gainType?.index,
         'audioAttribute': audioAttributes?.toJson(),
         'willPauseWhenDucked': willPauseWhenDucked,
       };
@@ -608,11 +610,13 @@ typedef AndroidOnAudioDevicesChanged = void Function(
     List<AndroidAudioDeviceInfo> devices);
 
 class AndroidAudioFocus {
+  static const none = AndroidAudioFocus._(0);
   static const gain = AndroidAudioFocus._(1);
   static const loss = AndroidAudioFocus._(-1);
   static const lossTransient = AndroidAudioFocus._(-2);
   static const lossTransientCanDuck = AndroidAudioFocus._(-3);
   static const values = {
+    0: none,
     1: gain,
     -1: loss,
     -2: lossTransient,
